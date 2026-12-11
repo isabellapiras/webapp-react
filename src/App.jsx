@@ -3,15 +3,18 @@ import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import AboutPage from "./pages/AboutPage";
 import BooksPage from "./pages/BooksPage";
+import AppLayout from "./layouts/AppLayout";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route element={<AppLayout />}> 
         <Route path="/" element={<HomePage />} />
         <Route path="/books" element={<BooksPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
