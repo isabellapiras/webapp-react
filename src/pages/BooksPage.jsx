@@ -1,3 +1,32 @@
+import { useState, useEffect } from "react";
+import { BACKEND_API } from "../lib/vars";
+
 export default function BooksPage() {
-  return <h1>Books</h1>;
+  // 1. lo stato: all'inizio la lista è vuota
+  const [books, setBooks] = useState([]);
+
+  // 2. la chiamata al backend, una sola volta all'apertura della pagina
+  useEffect(() => {
+    async function fetchBooks() {
+      const response = await fetch(`${BACKEND_API}/books`);
+      const data = await response.json();
+      setBooks(data);
+    }
+    fetchBooks();
+  }, []);
+
+  // 3. cosa mostrare
+  return (
+    <section className="container py-4">
+      <h1>Catalogo</h1>
+      <ul>
+        {books.map((book) => (
+          <li key={book.id}>
+            {book.title} – {book.author}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
+
