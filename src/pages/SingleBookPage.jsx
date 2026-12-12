@@ -39,6 +39,8 @@ export default function SingleBookPage() {
           <span className="badge text-bg-secondary">{book.category.name}</span>
           <p className="mt-3">{book.description}</p>
           <p className="fw-bold">{book.price} €</p>
+          <p>ISBN: {book.isbn}</p>
+          <p>Pagine: {book.pageNumber}</p>
           <DeleteBook id={id} />
         </>
       )}
