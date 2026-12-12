@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { BACKEND_API } from "../lib/vars";
+import { useNavigate } from "react-router";
 
 export default function BookForm() {
   const [fields, setFields] = useState({
@@ -15,6 +16,7 @@ export default function BookForm() {
   });
 
   const [categories, setCategories] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchCategories() {
@@ -27,9 +29,25 @@ export default function BookForm() {
     fetchCategories();
   }, []);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    console.log(fields);
+
+    // Campi "number" arrivano come stringhe --> li converto prima di inviarli
+    const bookData = {
+      ...fields,
+      publicationYear: Number(fields.publicationYear),
+      pageNumber: Number(fields.pageNumber),
+      price: Number(fields.price),
+    };
+
+    const response = await fetch(`${BACKEND_API}/books`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(bookData),
+    });
+
+    const data = await response.json();
+    navigate(`/books/${data.id}`);
   }
 
   return (
