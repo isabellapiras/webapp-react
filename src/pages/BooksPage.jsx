@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { BACKEND_API } from "../lib/vars";
+import { Link } from "react-router";
 
 export default function BooksPage() {
   // 1. lo stato: all'inizio la lista è vuota
@@ -22,7 +23,7 @@ export default function BooksPage() {
       <ul>
         {books.map((book) => (
           <li key={book.id}>
-            {book.title} – {book.author}
+            <Link to={`/books/${book.id}`}>{book.title}</Link> – {book.author}
           </li>
         ))}
       </ul>
