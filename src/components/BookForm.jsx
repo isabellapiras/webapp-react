@@ -1,0 +1,188 @@
+import { useState, useEffect } from "react";
+import { BACKEND_API } from "../lib/vars";
+
+export default function BookForm() {
+  const [fields, setFields] = useState({
+    title: "",
+    author: "",
+    publisher: "",
+    isbn: "",
+    publicationYear: "",
+    pageNumber: "",
+    price: "",
+    description: "",
+    categoryId: 0,
+  });
+
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    async function fetchCategories() {
+      const response = await fetch(`${BACKEND_API}/categories`);
+      const data = await response.json();
+      setCategories(data);
+      // la prima categoria diventa quella selezionata all'inizio
+      setFields((actual) => ({ ...actual, categoryId: data[0].id }));
+    }
+    fetchCategories();
+  }, []);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    console.log(fields);
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <div className="mb-3">
+        <label htmlFor="title" className="form-label">
+          Titolo
+        </label>
+        {/* A ogni lettera aggiorno lo stato: copio tutti i campi e cambio solo il titolo */}
+        <input
+          type="text"
+          id="title"
+          className="form-control"
+          value={fields.title}
+          onChange={(e) =>
+            setFields((actual) => ({ ...actual, title: e.target.value }))
+          }
+        />
+      </div>
+
+      <div className="mb-3">
+        <label htmlFor="author" className="form-label">
+          Autore
+        </label>
+        <input
+          type="text"
+          id="author"
+          className="form-control"
+          value={fields.author}
+          onChange={(e) =>
+            setFields((actual) => ({ ...actual, author: e.target.value }))
+          }
+        />
+      </div>
+
+      <div className="mb-3">
+        <label htmlFor="publisher" className="form-label">
+          Editore
+        </label>
+        <input
+          type="text"
+          id="publisher"
+          className="form-control"
+          value={fields.publisher}
+          onChange={(e) =>
+            setFields((actual) => ({ ...actual, publisher: e.target.value }))
+          }
+        />
+      </div>
+
+      <div className="mb-3">
+        <label htmlFor="isbn" className="form-label">
+          ISBN
+        </label>
+        <input
+          type="text"
+          id="isbn"
+          className="form-control"
+          value={fields.isbn}
+          onChange={(e) =>
+            setFields((actual) => ({ ...actual, isbn: e.target.value }))
+          }
+        />
+      </div>
+
+      <div className="mb-3">
+        <label htmlFor="publicationYear" className="form-label">
+          Anno di pubblicazione
+        </label>
+        <input
+          type="number"
+          id="publicationYear"
+          className="form-control"
+          value={fields.publicationYear}
+          onChange={(e) =>
+            setFields((actual) => ({
+              ...actual,
+              publicationYear: e.target.value,
+            }))
+          }
+        />
+      </div>
+
+      <div className="mb-3">
+        <label htmlFor="pageNumber" className="form-label">
+          Numero di pagine
+        </label>
+        <input
+          type="number"
+          id="pageNumber"
+          className="form-control"
+          value={fields.pageNumber}
+          onChange={(e) =>
+            setFields((actual) => ({ ...actual, pageNumber: e.target.value }))
+          }
+        />
+      </div>
+
+      <div className="mb-3">
+        <label htmlFor="price" className="form-label">
+          Prezzo (€)
+        </label>
+        <input
+          type="number"
+          step="0.01"
+          id="price"
+          className="form-control"
+          value={fields.price}
+          onChange={(e) =>
+            setFields((actual) => ({ ...actual, price: e.target.value }))
+          }
+        />
+      </div>
+      <div className="mb-3">
+        <label htmlFor="category" className="form-label">
+          Categoria
+        </label>
+        <select
+          id="category"
+          className="form-select"
+          value={fields.categoryId}
+          onChange={(e) =>
+            setFields((actual) => ({
+              ...actual,
+              categoryId: Number(e.target.value),
+            }))
+          }
+        >
+          {categories.map((category) => (
+            <option key={category.id} value={category.id}>
+              {category.name}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="mb-3">
+        <label htmlFor="description" className="form-label">
+          Descrizione
+        </label>
+        <textarea
+          id="description"
+          className="form-control"
+          rows={5}
+          value={fields.description}
+          onChange={(e) =>
+            setFields((actual) => ({ ...actual, description: e.target.value }))
+          }
+        ></textarea>
+      </div>
+      <button type="submit" className="btn btn-primary">
+        Salva
+      </button>
+    </form>
+  );
+}

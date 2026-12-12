@@ -14,7 +14,12 @@ export default function AppHeader() {
         <ul className="d-flex gap-3 list-unstyled m-0">
           {navLinks.map((link) => (
             <li key={link.path}>
-              <NavLink to={link.path} className={({ isActive }) => (isActive ? "text-warning fw-bold" : "text-light")}>
+              <NavLink
+                to={link.path}
+                className={({ isActive }) =>
+                  isActive ? "text-warning fw-bold" : "text-light"
+                }
+              >
                 {link.label}
               </NavLink>
             </li>

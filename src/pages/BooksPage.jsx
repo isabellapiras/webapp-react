@@ -25,7 +25,12 @@ export default function BooksPage() {
   // Mostro l'elenco dei libri con il link alla pagina di dettaglio
   return (
     <section className="container py-4">
-      <h1>Catalogo</h1>
+      <div className="d-flex justify-content-between align-items-center mb-3">
+        <h1>Catalogo</h1>
+        <Link to="/books/new" className="btn btn-primary">
+          Aggiungi libro
+        </Link>
+      </div>
       <ul>
         {books.map((book) => (
           <li key={book.id}>

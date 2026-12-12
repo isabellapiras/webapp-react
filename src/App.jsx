@@ -5,17 +5,19 @@ import AboutPage from "./pages/AboutPage";
 import BooksPage from "./pages/BooksPage";
 import AppLayout from "./layouts/AppLayout";
 import SingleBookPage from "./pages/SingleBookPage";
+import NewBookPage from "./pages/NewBookPage";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<AppLayout />}> 
-        <Route path="/" element={<HomePage />} />
-        <Route path="/books" element={<BooksPage />} />
-        <Route path="/books/:id" element={<SingleBookPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="*" element={<NotFoundPage />} />
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/books" element={<BooksPage />} />
+          <Route path="/books/:id" element={<SingleBookPage />} />
+          <Route path="/books/new" element={<NewBookPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
