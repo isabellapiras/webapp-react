@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router";
 import { useNavigate } from "react-router";
 import { BACKEND_API } from "../lib/vars";
+import DeleteBook from "../components/DeleteBook";
 
 export default function SingleBookPage() {
   const { id } = useParams();
@@ -38,6 +39,7 @@ export default function SingleBookPage() {
           <span className="badge text-bg-secondary">{book.category.name}</span>
           <p className="mt-3">{book.description}</p>
           <p className="fw-bold">{book.price} €</p>
+          <DeleteBook id={id} />
         </>
       )}
     </section>
