@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import AppHeader from "./AppHeader";
 import AppFooter from "./AppFooter";
+import { ToastContainer } from "react-toastify";
 
 export default function AppLayout() {
   return (
@@ -10,6 +11,7 @@ export default function AppLayout() {
         <Outlet />
       </main>
       <AppFooter />
+      <ToastContainer position="bottom-right" />
     </div>
   );
 }

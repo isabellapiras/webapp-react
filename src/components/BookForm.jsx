@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { BACKEND_API } from "../lib/vars";
 import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
 export default function BookForm() {
   const [fields, setFields] = useState({
@@ -47,6 +48,13 @@ export default function BookForm() {
     });
 
     const data = await response.json();
+
+    if (!response.ok) {
+      toast.error(data.error);
+      return;
+    }
+
+    toast.success("Libro aggiunto!");
     navigate(`/books/${data.id}`);
   }
 
