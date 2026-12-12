@@ -1,3 +1,4 @@
+import Loader from "../components/Loader";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
 import { useNavigate } from "react-router";
@@ -7,6 +8,7 @@ export default function SingleBookPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [book, setBook] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function fetchBook() {
@@ -17,10 +19,14 @@ export default function SingleBookPage() {
       }
       const data = await response.json();
       setBook(data);
+      setIsLoading(false);
     }
     fetchBook();
   }, [id, navigate]);
 
+  if (isLoading) {
+    return <Loader />;
+  }
   return (
     <section className="container py-4">
       {book && (

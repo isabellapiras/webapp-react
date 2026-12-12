@@ -1,22 +1,28 @@
+import Loader from "../components/Loader";
 import { useState, useEffect } from "react";
 import { BACKEND_API } from "../lib/vars";
 import { Link } from "react-router";
 
 export default function BooksPage() {
-  // 1. lo stato: all'inizio la lista è vuota
   const [books, setBooks] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  // 2. la chiamata al backend, una sola volta all'apertura della pagina
   useEffect(() => {
     async function fetchBooks() {
       const response = await fetch(`${BACKEND_API}/books`);
       const data = await response.json();
       setBooks(data);
+      setIsLoading(false);
     }
+
     fetchBooks();
   }, []);
 
-  // 3. cosa mostrare
+  // Finché il backend non risponde, mostro il caricamento
+  if (isLoading) {
+    return <Loader />;
+  }
+  // Mostro l'elenco dei libri con il link alla pagina di dettaglio
   return (
     <section className="container py-4">
       <h1>Catalogo</h1>
@@ -30,4 +36,3 @@ export default function BooksPage() {
     </section>
   );
 }
-
