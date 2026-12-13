@@ -3,7 +3,7 @@ import { BACKEND_API } from "../lib/vars";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
-export default function BookForm() {
+export default function BookForm({ updateId }) {
   const [fields, setFields] = useState({
     title: "",
     author: "",
@@ -20,15 +20,34 @@ export default function BookForm() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    async function fetchCategories() {
+    async function fetchData() {
+      // categorie per la tendina: servono in tutti e due i casi
       const response = await fetch(`${BACKEND_API}/categories`);
       const data = await response.json();
       setCategories(data);
-      // la prima categoria diventa quella selezionata all'inizio
-      setFields((actual) => ({ ...actual, categoryId: data[0].id }));
+
+      if (updateId) {
+        // modifica: prendo il libro e riempio il form con i suoi dati
+        const bookResponse = await fetch(`${BACKEND_API}/books/${updateId}`);
+        const book = await bookResponse.json();
+        setFields({
+          title: book.title,
+          author: book.author,
+          publisher: book.publisher,
+          isbn: book.isbn,
+          publicationYear: book.publicationYear,
+          pageNumber: book.pageNumber ?? "",
+          price: book.price,
+          description: book.description ?? "",
+          categoryId: book.categoryId,
+        });
+      } else {
+        // nuovo libro: seleziono la prima categoria
+        setFields((actual) => ({ ...actual, categoryId: data[0].id }));
+      }
     }
-    fetchCategories();
-  }, []);
+    fetchData();
+  }, [updateId]);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -41,8 +60,14 @@ export default function BookForm() {
       price: Number(fields.price),
     };
 
-    const response = await fetch(`${BACKEND_API}/books`, {
-      method: "POST",
+    // se c'è updateId sto modificando, altrimenti creo un libro nuovo
+    const url = updateId
+      ? `${BACKEND_API}/books/${updateId}`
+      : `${BACKEND_API}/books`;
+    const method = updateId ? "PATCH" : "POST";
+
+    const response = await fetch(url, {
+      method: method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(bookData),
     });
@@ -54,7 +79,7 @@ export default function BookForm() {
       return;
     }
 
-    toast.success("Libro aggiunto!");
+    toast.success(updateId ? "Libro modificato!" : "Libro aggiunto!");
     navigate(`/books/${data.id}`);
   }
 

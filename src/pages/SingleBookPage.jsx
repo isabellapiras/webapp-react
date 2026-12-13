@@ -1,7 +1,6 @@
 import Loader from "../components/Loader";
 import { useState, useEffect } from "react";
-import { useParams } from "react-router";
-import { useNavigate } from "react-router";
+import { useParams, useNavigate, Link } from "react-router";
 import { BACKEND_API } from "../lib/vars";
 import DeleteBook from "../components/DeleteBook";
 
@@ -41,7 +40,12 @@ export default function SingleBookPage() {
           <p className="fw-bold">{book.price} €</p>
           <p>ISBN: {book.isbn}</p>
           <p>Pagine: {book.pageNumber}</p>
-          <DeleteBook id={id} />
+          <div className="d-flex gap-2">
+            <Link to={`/books/${id}/edit`} className="btn btn-warning btn-sm">
+              Modifica
+            </Link>
+            <DeleteBook id={id} />
+          </div>
         </>
       )}
     </section>

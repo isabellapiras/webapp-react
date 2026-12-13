@@ -6,6 +6,7 @@ import BooksPage from "./pages/BooksPage";
 import AppLayout from "./layouts/AppLayout";
 import SingleBookPage from "./pages/SingleBookPage";
 import NewBookPage from "./pages/NewBookPage";
+import EditBookPage from "./pages/EditBookPage";
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
           <Route path="/books" element={<BooksPage />} />
           <Route path="/books/:id" element={<SingleBookPage />} />
           <Route path="/books/new" element={<NewBookPage />} />
+          <Route path="/books/:id/edit" element={<EditBookPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
