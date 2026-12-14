@@ -32,14 +32,22 @@ export default function SingleBookPage() {
       {book && (
         <>
           <h1>{book.title}</h1>
+          {book.cover && (
+            <img
+              src={`${BACKEND_API}/${book.cover}`}
+              alt={book.title}
+              className="img-fluid mb-3"
+              style={{ maxWidth: "300px" }}
+            />
+          )}
           <p>
             {book.author} – {book.publisher}, {book.publicationYear}
           </p>
           <span className="badge text-bg-secondary">{book.category.name}</span>
-          <p className="mt-3">{book.description}</p>
+          {book.description && <p className="mt-3">{book.description}</p>}
           <p className="fw-bold">{book.price} €</p>
           <p>ISBN: {book.isbn}</p>
-          <p>Pagine: {book.pageNumber}</p>
+          {book.pageNumber && <p>Pagine: {book.pageNumber}</p>}
           <div className="d-flex gap-2">
             <Link to={`/books/${id}/edit`} className="btn btn-warning btn-sm">
               Modifica
