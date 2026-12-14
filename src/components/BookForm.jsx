@@ -20,6 +20,8 @@ export default function BookForm({ updateId }) {
   const [categories, setCategories] = useState([]);
   const navigate = useNavigate();
 
+  const [actualCover, setActualCover] = useState(null);
+
   useEffect(() => {
     async function fetchData() {
       // categorie per la tendina: servono in tutti e due i casi
@@ -43,6 +45,7 @@ export default function BookForm({ updateId }) {
           categoryId: book.categoryId,
           cover: null,
         });
+        setActualCover(book.cover);
       } else {
         // nuovo libro: seleziono la prima categoria
         setFields((actual) => ({ ...actual, categoryId: data[0].id }));
@@ -222,16 +225,26 @@ export default function BookForm({ updateId }) {
         <label htmlFor="cover" className="form-label">
           Copertina
         </label>
-        <input
-          type="file"
-          id="cover"
-          className="form-control"
-          accept="image/*"
-          onChange={(e) =>
-            setFields((actual) => ({ ...actual, cover: e.target.files[0] }))
-          }
-        />
+        <div className="d-flex gap-3 align-items-center">
+          <input
+            type="file"
+            id="cover"
+            className="form-control"
+            accept="image/*"
+            onChange={(e) =>
+              setFields((actual) => ({ ...actual, cover: e.target.files[0] }))
+            }
+          />
+          {updateId && actualCover && (
+            <img
+              src={`${BACKEND_API}/${actualCover}`}
+              alt={fields.title}
+              width="80"
+            />
+          )}
+        </div>
       </div>
+
       <div className="mb-3">
         <label htmlFor="description" className="form-label">
           Descrizione
