@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import { useAuth0 } from "@auth0/auth0-react";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -7,6 +8,8 @@ const navLinks = [
 ];
 
 export default function AppHeader() {
+  const { logout, isAuthenticated } = useAuth0();
+
   return (
     <header className="bg-dark text-light py-3">
       <nav className="container d-flex justify-content-between align-items-center">
@@ -24,6 +27,13 @@ export default function AppHeader() {
               </NavLink>
             </li>
           ))}
+          {isAuthenticated && (
+            <li>
+              <button className="btn btn-outline-light btn-sm" onClick={logout}>
+                Esci
+              </button>
+            </li>
+          )}
         </ul>
       </nav>
     </header>
