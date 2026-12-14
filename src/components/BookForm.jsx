@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { BACKEND_API } from "../lib/vars";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function BookForm({ updateId }) {
   const [fields, setFields] = useState({
@@ -21,6 +22,8 @@ export default function BookForm({ updateId }) {
   const navigate = useNavigate();
 
   const [actualCover, setActualCover] = useState(null);
+
+  const { isAuthenticated, isLoading } = useAuth0();
 
   useEffect(() => {
     async function fetchData() {
@@ -53,6 +56,13 @@ export default function BookForm({ updateId }) {
     }
     fetchData();
   }, [updateId]);
+
+  // Se non sono loggata, non posso stare nel form --> 404
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      navigate("/404");
+    }
+  }, [isLoading, isAuthenticated, navigate]);
 
   async function handleSubmit(e) {
     e.preventDefault();

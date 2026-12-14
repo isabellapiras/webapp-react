@@ -2,6 +2,7 @@ import Loader from "../components/Loader";
 import { useState, useEffect } from "react";
 import { BACKEND_API } from "../lib/vars";
 import { Link } from "react-router";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function BooksPage() {
   const [books, setBooks] = useState([]);
@@ -18,6 +19,8 @@ export default function BooksPage() {
     fetchBooks();
   }, []);
 
+  const { isAuthenticated } = useAuth0();
+
   // Finché il backend non risponde, mostro il caricamento
   if (isLoading) {
     return <Loader />;
@@ -27,9 +30,11 @@ export default function BooksPage() {
     <section className="container py-4">
       <div className="d-flex justify-content-between align-items-center mb-3">
         <h1>Catalogo</h1>
-        <Link to="/books/new" className="btn btn-primary">
-          Aggiungi libro
-        </Link>
+        {isAuthenticated && (
+          <Link to="/books/new" className="btn btn-primary">
+            Aggiungi libro
+          </Link>
+        )}
       </div>
       <div className="row g-4">
         {books.map((book) => (

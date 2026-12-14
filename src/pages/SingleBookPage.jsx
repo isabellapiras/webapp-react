@@ -3,12 +3,15 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router";
 import { BACKEND_API } from "../lib/vars";
 import DeleteBook from "../components/DeleteBook";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function SingleBookPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [book, setBook] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+
+  const { isAuthenticated } = useAuth0();
 
   useEffect(() => {
     async function fetchBook() {
@@ -48,12 +51,14 @@ export default function SingleBookPage() {
           <p className="fw-bold">{book.price} €</p>
           <p>ISBN: {book.isbn}</p>
           {book.pageNumber && <p>Pagine: {book.pageNumber}</p>}
-          <div className="d-flex gap-2">
-            <Link to={`/books/${id}/edit`} className="btn btn-warning btn-sm">
-              Modifica
-            </Link>
-            <DeleteBook id={id} />
-          </div>
+          {isAuthenticated && (
+            <div className="d-flex gap-2">
+              <Link to={`/books/${id}/edit`} className="btn btn-warning btn-sm">
+                Modifica
+              </Link>
+              <DeleteBook id={id} />
+            </div>
+          )}
         </>
       )}
     </section>
