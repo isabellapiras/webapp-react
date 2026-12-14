@@ -14,6 +14,7 @@ export default function BookForm({ updateId }) {
     price: "",
     description: "",
     categoryId: 0,
+    cover: null,
   });
 
   const [categories, setCategories] = useState([]);
@@ -40,6 +41,7 @@ export default function BookForm({ updateId }) {
           price: book.price,
           description: book.description ?? "",
           categoryId: book.categoryId,
+          cover: null,
         });
       } else {
         // nuovo libro: seleziono la prima categoria
@@ -52,13 +54,13 @@ export default function BookForm({ updateId }) {
   async function handleSubmit(e) {
     e.preventDefault();
 
-    // Campi "number" arrivano come stringhe --> li converto prima di inviarli
-    const bookData = {
-      ...fields,
-      publicationYear: Number(fields.publicationYear),
-      pageNumber: Number(fields.pageNumber),
-      price: Number(fields.price),
-    };
+    // il file non si può mandare in JSON: uso FormData, come form-data in Postman
+    const formData = new FormData();
+    for (const key in fields) {
+      if (fields[key] !== null) {
+        formData.append(key, fields[key]);
+      }
+    }
 
     // se c'è updateId sto modificando, altrimenti creo un libro nuovo
     const url = updateId
@@ -68,8 +70,7 @@ export default function BookForm({ updateId }) {
 
     const response = await fetch(url, {
       method: method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(bookData),
+      body: formData,
     });
 
     const data = await response.json();
@@ -217,6 +218,20 @@ export default function BookForm({ updateId }) {
         </select>
       </div>
 
+      <div className="mb-3">
+        <label htmlFor="cover" className="form-label">
+          Copertina
+        </label>
+        <input
+          type="file"
+          id="cover"
+          className="form-control"
+          accept="image/*"
+          onChange={(e) =>
+            setFields((actual) => ({ ...actual, cover: e.target.files[0] }))
+          }
+        />
+      </div>
       <div className="mb-3">
         <label htmlFor="description" className="form-label">
           Descrizione
