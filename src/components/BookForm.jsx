@@ -23,7 +23,7 @@ export default function BookForm({ updateId }) {
 
   const [actualCover, setActualCover] = useState(null);
 
-  const { isAuthenticated, isLoading } = useAuth0();
+  const { isAuthenticated, isLoading, getAccessTokenSilently } = useAuth0();
 
   useEffect(() => {
     async function fetchData() {
@@ -75,6 +75,8 @@ export default function BookForm({ updateId }) {
       }
     }
 
+    const token = await getAccessTokenSilently();
+
     // se c'è updateId sto modificando, altrimenti creo un libro nuovo
     const url = updateId
       ? `${BACKEND_API}/books/${updateId}`
@@ -83,6 +85,7 @@ export default function BookForm({ updateId }) {
 
     const response = await fetch(url, {
       method: method,
+      headers: { Authorization: `Bearer ${token}` },
       body: formData,
     });
 
