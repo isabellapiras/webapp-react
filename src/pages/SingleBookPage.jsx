@@ -32,35 +32,57 @@ export default function SingleBookPage() {
   }
   return (
     <section className="container py-4">
-      {book && (
-        <>
-          <h1>{book.title}</h1>
-          {book.cover && (
+      <Link to="/books" className="d-inline-block mb-3 text-secondary">
+        ← Torna al catalogo
+      </Link>
+
+      <div className="row g-4">
+        {/* colonna sinistra: la copertina */}
+        <div className="col-12 col-md-4">
+          {book.cover ? (
             <img
               src={`${BACKEND_API}/${book.cover}`}
               alt={book.title}
-              className="img-fluid mb-3"
-              style={{ maxWidth: "300px" }}
+              className="img-fluid rounded shadow-sm w-100"
             />
+          ) : (
+            <div
+              className="bg-light rounded d-flex align-items-center justify-content-center text-secondary"
+              style={{ aspectRatio: "2 / 3" }}
+            >
+              Nessuna copertina
+            </div>
           )}
-          <p>
-            {book.author} – {book.publisher}, {book.publicationYear}
+        </div>
+
+        {/* colonna destra: i dati del libro */}
+        <div className="col-12 col-md-8">
+          <span className="badge text-bg-secondary mb-2">
+            {book.category.name}
+          </span>
+          <h1>{book.title}</h1>
+          <p className="lead mb-1">{book.author}</p>
+          <p className="text-secondary">
+            {book.publisher}, {book.publicationYear}
+            {book.pageNumber && <> · {book.pageNumber} pagine</>}
           </p>
-          <span className="badge text-bg-secondary">{book.category.name}</span>
-          {book.description && <p className="mt-3">{book.description}</p>}
-          <p className="fw-bold">{book.price} €</p>
-          <p>ISBN: {book.isbn}</p>
-          {book.pageNumber && <p>Pagine: {book.pageNumber}</p>}
+
+          <p className="fs-3 fw-bold">{book.price} €</p>
+
+          {book.description && <p>{book.description}</p>}
+
+          <p className="small text-secondary">ISBN {book.isbn}</p>
+
           {isAuthenticated && (
-            <div className="d-flex gap-2">
+            <div className="d-flex gap-2 mt-4">
               <Link to={`/books/${id}/edit`} className="btn btn-warning btn-sm">
                 Modifica
               </Link>
               <DeleteBook id={id} />
             </div>
           )}
-        </>
-      )}
+        </div>
+      </div>
     </section>
   );
 }
