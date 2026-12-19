@@ -101,8 +101,8 @@ export default function BookForm({ updateId }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="mb-3">
+    <form onSubmit={handleSubmit} className="row g-3">
+      <div className="col-md-6">
         <label htmlFor="title" className="form-label">
           Titolo
         </label>
@@ -118,7 +118,7 @@ export default function BookForm({ updateId }) {
         />
       </div>
 
-      <div className="mb-3">
+      <div className="col-md-6">
         <label htmlFor="author" className="form-label">
           Autore
         </label>
@@ -133,7 +133,7 @@ export default function BookForm({ updateId }) {
         />
       </div>
 
-      <div className="mb-3">
+      <div className="col-md-6">
         <label htmlFor="publisher" className="form-label">
           Editore
         </label>
@@ -148,7 +148,7 @@ export default function BookForm({ updateId }) {
         />
       </div>
 
-      <div className="mb-3">
+      <div className="col-md-6">
         <label htmlFor="isbn" className="form-label">
           ISBN
         </label>
@@ -163,7 +163,7 @@ export default function BookForm({ updateId }) {
         />
       </div>
 
-      <div className="mb-3">
+      <div className="col-md-4">
         <label htmlFor="publicationYear" className="form-label">
           Anno di pubblicazione
         </label>
@@ -181,7 +181,7 @@ export default function BookForm({ updateId }) {
         />
       </div>
 
-      <div className="mb-3">
+      <div className="col-md-4">
         <label htmlFor="pageNumber" className="form-label">
           Numero di pagine
         </label>
@@ -196,7 +196,7 @@ export default function BookForm({ updateId }) {
         />
       </div>
 
-      <div className="mb-3">
+      <div className="col-md-4">
         <label htmlFor="price" className="form-label">
           Prezzo (€)
         </label>
@@ -211,7 +211,7 @@ export default function BookForm({ updateId }) {
           }
         />
       </div>
-      <div className="mb-3">
+      <div className="col-md-6">
         <label htmlFor="category" className="form-label">
           Categoria
         </label>
@@ -234,7 +234,7 @@ export default function BookForm({ updateId }) {
         </select>
       </div>
 
-      <div className="mb-3">
+      <div className="col-md-6">
         <label htmlFor="cover" className="form-label">
           Copertina
         </label>
@@ -258,7 +258,7 @@ export default function BookForm({ updateId }) {
         </div>
       </div>
 
-      <div className="mb-3">
+      <div className="col-12">
         <label htmlFor="description" className="form-label">
           Descrizione
         </label>
@@ -272,9 +272,11 @@ export default function BookForm({ updateId }) {
           }
         ></textarea>
       </div>
-      <button type="submit" className="btn btn-primary">
-        Salva
-      </button>
+      <div className="col-12">
+        <button type="submit" className="btn btn-primary">
+          Salva
+        </button>
+      </div>
     </form>
   );
 }
