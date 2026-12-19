@@ -9,7 +9,7 @@ Il backend (API Express + Prisma) è nella repository `webapp-express`.
 
 - **Catalogo** a card con copertina, titolo, autore e prezzo
 - **Scheda del libro** con tutti i dettagli
-- **Area riservata** con login: la proprietaria può aggiungere, modificare e cancellare i libri e caricare la copertina
+- **Area riservata** con login: l'admin può aggiungere, modificare e cancellare i libri e caricare la copertina
 
 ## Tecnologie
 
